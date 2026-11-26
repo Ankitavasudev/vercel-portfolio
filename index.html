@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankita Salaria — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #050505; --card: rgba(255,255,255,.03); --border: rgba(255,255,255,.08); --fg: #fff; --muted: #888; --accent: #d4af37; --accent2: #ff6b6b; }
+  body { background: var(--bg); color: var(--fg); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  
+  /* Animated background */
+  .bg-gradient { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse at 20% 20%, rgba(212,175,55,.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(255,107,107,.04) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(100,100,255,.03) 0%, transparent 60%); animation: bgShift 20s ease-in-out infinite; }
+  @keyframes bgShift { 0%,100% { opacity: 1; } 50% { opacity: .7; } }
+
+  /* Nav */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; background: rgba(5,5,5,.7); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -1px; }
+  .logo span { background: linear-gradient(135deg, #d4af37, #ff6b6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; transition: color .3s; }
+  .nav-links a:hover { color: var(--fg); }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 60px; position: relative; z-index: 1; }
+  .hero-content { max-width: 900px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 100px; font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; backdrop-filter: blur(10px); }
+  .hero-badge .dot { width: 6px; height: 6px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,.4); } 50% { opacity: .7; box-shadow: 0 0 0 8px rgba(34,197,94,0); } }
+  .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 5rem; font-weight: 700; line-height: .95; letter-spacing: -3px; margin-bottom: 24px; }
+  .hero h1 .gradient { background: linear-gradient(135deg, #d4af37 0%, #ff6b6b 50%, #6366f1 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: 1.15rem; color: var(--muted); line-height: 1.7; max-width: 550px; margin-bottom: 40px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn { padding: 14px 32px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; border-radius: 8px; transition: all .3s; display: inline-block; border: none; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,255,255,.1); }
+  .btn-accent { background: linear-gradient(135deg, #d4af37, #ff6b6b); color: #000; }
+  .btn-accent:hover { box-shadow: 0 10px 30px rgba(212,175,55,.3); }
+  .btn-glass { background: var(--card); border: 1px solid var(--border); color: var(--fg); backdrop-filter: blur(10px); }
+  .btn-glass:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Stats */
+  .stats { padding: 60px; position: relative; z-index: 1; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); padding: 32px; border-radius: 16px; backdrop-filter: blur(10px); text-align: center; transition: all .3s; }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .stat-card .num { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; background: linear-gradient(135deg, #d4af37, #ff6b6b); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; margin-bottom: 8px; }
+  .stat-card .label { font-size: .75rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+  /* Projects */
+  .projects { padding: 120px 60px; position: relative; z-index: 1; }
+  .section-label { font-size: .75rem; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; letter-spacing: -2px; margin-bottom: 60px; }
+  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1400px; margin: 0 auto; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; transition: all .4s; position: relative; overflow: hidden; backdrop-filter: blur(10px); }
+  .project-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(212,175,55,.05) 0%, transparent 50%); opacity: 0; transition: opacity .4s; }
+  .project-card:hover::before { opacity: 1; }
+  .project-card:hover { border-color: rgba(212,175,55,.3); transform: translateY(-4px); }
+  .project-card .icon { font-size: 2rem; margin-bottom: 16px; }
+  .project-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+  .project-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .project-card .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .project-card .tag { font-size: .65rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); background: rgba(212,175,55,.1); padding: 4px 10px; border-radius: 100px; }
+  .project-card .link { position: absolute; top: 32px; right: 32px; color: var(--muted); font-size: 1.2rem; transition: all .3s; }
+  .project-card:hover .link { color: var(--accent); transform: translate(2px, -2px); }
+
+  /* Skills */
+  .skills { padding: 120px 60px; position: relative; z-index: 1; background: rgba(255,255,255,.01); }
+  .skills-container { max-width: 1200px; margin: 0 auto; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; backdrop-filter: blur(10px); transition: all .3s; }
+  .skill-card:hover { border-color: rgba(212,175,55,.3); }
+  .skill-card h3 { font-size: .8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .skill-card .items { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-card .item { padding: 6px 14px; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 8px; font-size: .8rem; color: #ccc; transition: all .2s; }
+  .skill-card .item:hover { border-color: var(--accent); color: var(--accent); background: rgba(212,175,55,.1); }
+
+  /* Experience */
+  .experience { padding: 120px 60px; position: relative; z-index: 1; }
+  .exp-container { max-width: 900px; margin: 0 auto; }
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, var(--accent), transparent); }
+  .timeline-item { position: relative; padding-bottom: 48px; }
+  .timeline-item::before { content: ''; position: absolute; left: -36px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(212,175,55,.4); }
+  .timeline-item .role { font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; }
+  .timeline-item .org { color: var(--accent); font-size: .9rem; margin-bottom: 8px; }
+  .timeline-item .desc { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+  /* Contact */
+  .contact { padding: 120px 60px; text-align: center; position: relative; z-index: 1; background: rgba(255,255,255,.01); border-top: 1px solid var(--border); }
+  .contact h2 { font-family: 'Space Grotesk', sans-serif; font-size: 4rem; font-weight: 700; letter-spacing: -2px; margin-bottom: 16px; }
+  .contact h2 .gradient { background: linear-gradient(135deg, #d4af37, #ff6b6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .contact p { color: var(--muted); margin-bottom: 40px; font-size: 1.1rem; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-link { padding: 14px 32px; background: var(--card); border: 1px solid var(--border); color: var(--fg); text-decoration: none; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; border-radius: 8px; transition: all .3s; backdrop-filter: blur(10px); }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  footer { padding: 40px 60px; text-align: center; color: #444; font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; border-top: 1px solid var(--border); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all .8s cubic-bezier(.16,1,.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 24px; }
+    .hero h1 { font-size: 3rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .project-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects, .skills, .experience, .contact { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+
+<nav>
+  <div class="logo">Ankita <span>Salaria</span></div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Available for hire</div>
+    <h1>
+      <span class="line">Building <span class="gradient">cloud-native</span></span>
+      <span class="line">tools that ship.</span>
+    </h1>
+    <p>CS undergraduate building Kubernetes operators, CLI tools, and DevOps automation in Go and Python. Contributor to CNCF projects (Meshery, KubeArmor). Open to internships and freelance work.</p>
+    <div class="hero-btns">
+      <a href="#work" class="btn btn-accent">View Work</a>
+      <a href="#contact" class="btn btn-glass">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats reveal">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="num" data-count="8">0</div><div class="label">Merged PRs</div></div>
+    <div class="stat-card"><div class="num" data-count="6">0</div><div class="label">Open Source Projects</div></div>
+    <div class="stat-card"><div class="num" data-count="3">0</div><div class="label">CNCF Projects</div></div>
+    <div class="stat-card"><div class="num" data-count="100">0</div><div class="label">Tests Written</div></div>
+  </div>
+</section>
+
+<section id="work" class="projects reveal">
+  <div class="section-label">01 — Selected Work</div>
+  <h2 class="section-title">Projects that ship.</h2>
+  <div class="project-grid">
+    <a class="project-card" href="https://github.com/Ankitavasudev/quota-guard">
+      <span class="link">↗</span>
+      <div class="icon">⚙️</div>
+      <h3>quota-guard</h3>
+      <p>Kubernetes operator for per-namespace CPU/memory request budgets. CRD, RBAC, Prometheus metrics, distroless image, CI with race detector.</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">controller-runtime</span><span class="tag">CRD</span><span class="tag">Prometheus</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/Ankitavasudev/k8s-health-monitor">
+      <span class="link">↗</span>
+      <div class="icon">🩺</div>
+      <h3>k8s-health-monitor</h3>
+      <p>Terminal + browser cluster health dashboard. Node capacity, pod health, security findings, Prometheus endpoint. Reports UNKNOWN.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">kubectl</span><span class="tag">Rich</span><span class="tag">pytest</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/Ankitavasudev/container-lint">
+      <span class="link">↗</span>
+      <div class="icon">🧹</div>
+      <h3>container-lint</h3>
+      <p>Lints Dockerfiles without a Docker daemon. 14 hadolint-style rules, JSON/SARIF output, CI-safe exit codes.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">PyYAML</span><span class="tag">pytest</span><span class="tag">SARIF</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/Ankitavasudev/podsize">
+      <span class="link">↗</span>
+      <div class="icon">📏</div>
+      <h3>podsize</h3>
+      <p>Reads kubectl get pods -o json and gives each pod one verdict: fix, set, tighten, investigate, watch, keep.</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">Cobra</span><span class="tag">kubectl</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/Ankitavasudev/errtop">
+      <span class="link">↗</span>
+      <div class="icon">📊</div>
+      <h3>errtop</h3>
+      <p>Ranks container log errors by frequency, buckets by minute. Text, JSON, stable CSV. Reads from file, stdin, or kubectl logs.</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">Cobra</span><span class="tag">kubectl</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/Ankitavasudev/godo">
+      <span class="link">↗</span>
+      <div class="icon">✅</div>
+      <h3>godo</h3>
+      <p>Project-aware terminal task manager in one JSON file. Filters, tags, due dates, stats, CSV import/export. CI on every push.</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">Cobra</span><span class="tag">encoding/csv</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="skills" class="skills reveal">
+  <div class="skills-container">
+    <div class="section-label">02 — Skills</div>
+    <h2 class="section-title">Tech I work with.</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="items"><span class="item">Go</span><span class="item">Python</span><span class="item">Bash</span><span class="item">TypeScript</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Cloud Native</h3>
+        <div class="items"><span class="item">Kubernetes</span><span class="item">Docker</span><span class="item">Prometheus</span><span class="item">Helm</span><span class="item">ArgoCD</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Frameworks</h3>
+        <div class="items"><span class="item">controller-runtime</span><span class="item">Cobra</span><span class="item">FastAPI</span><span class="item">Rich</span><span class="item">pytest</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>DevOps</h3>
+        <div class="items"><span class="item">GitHub Actions</span><span class="item">goreleaser</span><span class="item">Makefile</span><span class="item">CI/CD</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Open Source</h3>
+        <div class="items"><span class="item">Meshery (CNCF)</span><span class="item">KubeArmor (CNCF)</span><span class="item">konflux-ci (CNCF)</span><span class="item">Outreachy</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Practices</h3>
+        <div class="items"><span class="item">Unit Testing</span><span class="item">Code Review</span><span class="item">Documentation</span><span class="item">DCO</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="experience reveal">
+  <div class="section-label">03 — Experience</div>
+  <h2 class="section-title">Where I've worked.</h2>
+  <div class="exp-container">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="role">Research Assistant</div>
+        <div class="org">Moonshot (YC S26) · Remote</div>
+        <div class="desc">Remote applied research with an early-stage YC team.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="role">Product Apprentice</div>
+        <div class="org">DoraDAO · GWY Fellowship 2.0</div>
+        <div class="desc">AI product building sessions with a shipping-first cohort.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="role">Scholar</div>
+        <div class="org">SheFi · Season 17</div>
+        <div class="desc">Selected SheFi Scholar, 2026. Web3 and blockchain education program.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="role">Open Source Contributor</div>
+        <div class="org">CNCF Ecosystem</div>
+        <div class="desc">Contributing to Meshery, KubeArmor, konflux-ci. 8+ merged PRs across cloud-native projects.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <h2>Let's <span class="gradient">build</span><br>together.</h2>
+  <p>Open to internships, freelance work, and open source collaborations. Currently in 3rd semester, B.Tech CS.</p>
+  <div class="contact-links">
+    <a href="mailto:ankitasalaria21@gmail.com" class="contact-link">Email</a>
+    <a href="https://linkedin.com/in/ankitasalaria21" class="contact-link">LinkedIn</a>
+    <a href="https://github.com/Ankitavasudev" class="contact-link">GitHub</a>
+    <a href="https://ankitavasudev.github.io" class="contact-link">Portfolio</a>
+  </div>
+</section>
+
+<footer>© 2026 Ankita Salaria · Built with passion · Cloud-Native Developer</footer>
+
+<script>
+const glow = document.getElementById('glow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        const end = +el.dataset.count;
+        let t0 = null;
+        const step = ts => {
+          if (!t0) t0 = ts;
+          const p = Math.min((ts - t0) / 1500, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+reveals.forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
